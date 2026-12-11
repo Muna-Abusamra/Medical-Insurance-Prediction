@@ -32,8 +32,7 @@ def add_category(df):
 
 train = add_category(pd.read_csv("train.csv"))
 test = add_category(pd.read_csv("test.csv"))
-train.to_csv("train_with_category.csv", index=False)
-test.to_csv("test_with_category.csv", index=False)
+
 
 
 X_train, y_train = train[FEATURES], train["charges_category"]
@@ -41,7 +40,7 @@ X_test, y_test = test[FEATURES], test["charges_category"]
 
 print("Train class counts:\n", y_train.value_counts(), "\n")
 
-# Preprocessing: نفس خطوات Sara بس مع Imputer لأنه bmi و children فيهم NaN
+# Preprocessing: نفس خطوات سارة بس مع Imputer لأنه bmi و children فيهم NaN
 preprocessor = ColumnTransformer([
     ("num", Pipeline([("imputer", SimpleImputer(strategy="median")),
                       ("scaler", StandardScaler())]), NUM_FEATURES),
@@ -55,24 +54,24 @@ cv = StratifiedKFold(n_splits=5, shuffle=True, random_state=RANDOM_STATE)
 grid = GridSearchCV(
     nb_pipeline,
     param_grid={"model__var_smoothing": [1e-9, 1e-3, 1e-2, 1e-1, 0.3, 1.0]},
-    cv=cv, scoring="accuracy",
+    cv=cv,
+    scoring={"accuracy": "accuracy", "f1_macro": "f1_macro"},
+    refit="accuracy",
 )
 grid.fit(X_train, y_train)
 
 best_idx = grid.best_index_
+res = grid.cv_results_
+
 print("Best params:", grid.best_params_)
+
 print("CV Accuracy (mean +/- std): %.3f +/- %.3f" % (
-    grid.cv_results_["mean_test_score"][best_idx],
-    grid.cv_results_["std_test_score"][best_idx]))
+    res["mean_test_accuracy"][best_idx],
+    res["std_test_accuracy"][best_idx]))
 
-# التقييم النهائي على الـ Test مرة وحدة
-best_model = grid.best_estimator_
-y_pred = best_model.predict(X_test)
-print("\nTest Accuracy: %.3f" % accuracy_score(y_test, y_pred))
-print("Majority-class baseline: %.3f" % (y_test == y_train.mode()[0]).mean())
-print("\n", classification_report(y_test, y_pred, labels=LABELS))
-print("Confusion matrix (rows=actual, cols=predicted) [Low, Medium, High]:\n",
-      confusion_matrix(y_test, y_pred, labels=LABELS))
+print("CV F1-macro (mean +/- std): %.3f +/- %.3f" % (
+    res["mean_test_f1_macro"][best_idx],
+    res["std_test_f1_macro"][best_idx]))
 
-joblib.dump(best_model, "naive_bayes_pipeline.joblib")
-print("\nSaved: naive_bayes_pipeline.joblib")
+joblib.dump(grid.best_estimator_, "naive_bayes_pipeline.joblib")
+print("Saved: naive_bayes_pipeline.joblib")
