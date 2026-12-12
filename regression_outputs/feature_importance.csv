@@ -1,0 +1,40 @@
+Model,Feature,Importance
+Decision Tree,num__age,0.2455597871883593
+Decision Tree,num__bmi,0.10693328398934498
+Decision Tree,num__children,0.0027187504003782425
+Decision Tree,cat__gender_female,0.0008157789494379648
+Decision Tree,cat__gender_male,0.0005961283510336
+Decision Tree,cat__smoker_no,0.005258234015524412
+Decision Tree,cat__smoker_unknown,0.008665362589378146
+Decision Tree,cat__smoker_yes,0.627440793892063
+Decision Tree,cat__region_northeast,0.0
+Decision Tree,cat__region_northwest,0.0
+Decision Tree,cat__region_southeast,0.001161952721658052
+Decision Tree,cat__region_southwest,0.0008499279028224412
+Decision Tree,cat__region_unknown,0.0
+Random Forest,num__age,0.2395647397836758
+Random Forest,num__bmi,0.1122737498860992
+Random Forest,num__children,0.001670717016062789
+Random Forest,cat__gender_female,0.00028203037640583847
+Random Forest,cat__gender_male,0.00024028466500595545
+Random Forest,cat__smoker_no,0.03939637104389332
+Random Forest,cat__smoker_unknown,0.01061083900119888
+Random Forest,cat__smoker_yes,0.5948430128573962
+Random Forest,cat__region_northeast,0.0002480240157939216
+Random Forest,cat__region_northwest,2.6089617303808914e-05
+Random Forest,cat__region_southeast,0.00040303305192363007
+Random Forest,cat__region_southwest,0.00041355490763362684
+Random Forest,cat__region_unknown,2.7553777607003743e-05
+XGBoost,num__age,0.09396529197692871
+XGBoost,num__bmi,0.029480936005711555
+XGBoost,num__children,0.003810458816587925
+XGBoost,cat__gender_female,0.0032883882522583008
+XGBoost,cat__gender_male,0.0
+XGBoost,cat__smoker_no,0.2596331238746643
+XGBoost,cat__smoker_unknown,0.022123565897345543
+XGBoost,cat__smoker_yes,0.575995683670044
+XGBoost,cat__region_northeast,0.002700638025999069
+XGBoost,cat__region_northwest,0.0024156998842954636
+XGBoost,cat__region_southeast,0.004092189949005842
+XGBoost,cat__region_southwest,0.0024939756840467453
+XGBoost,cat__region_unknown,0.0
