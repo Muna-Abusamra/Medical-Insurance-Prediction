@@ -36,6 +36,7 @@ from sklearn.tree import DecisionTreeRegressor
 from sklearn.ensemble import RandomForestRegressor
 from sklearn.preprocessing import PolynomialFeatures
 from xgboost import XGBRegressor
+from sklearn.svm import SVR
 
 cv = KFold(n_splits=5, shuffle=True, random_state=42)
 
@@ -105,11 +106,21 @@ MODELS = {
         "model__n_estimators": [100, 200],
         "model__max_depth": [2, 3, 5],
         "model__learning_rate": [0.05, 0.1]}),
+    "SVR": (SVR(), {
+        "model__C": [1000, 10000, 100000],
+        "model__kernel":  ["rbf"],
+        "model__gamma": [0.01, "scale"]}),
 }
+
+SVR_LOG_GRID = {
+    "model__C": [1, 10, 100],
+    "model__kernel": ["rbf"],
+    "model__gamma": [0.01, "scale"]}
 
 for name, (model, grid) in MODELS.items():
     for log in (False, True):
-        tune(name, model, grid, log=log)
+        g = SVR_LOG_GRID if (name == "SVR" and log) else grid
+        tune(name, model, g, log=log)
 
 table = pd.DataFrame(results).sort_values("CV RMSE mean")
 print(table.drop(columns="Best params").round(1).to_string(index=False))

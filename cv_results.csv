@@ -2,7 +2,9 @@ Model,Target,CV RMSE mean,CV RMSE std,Best params
 XGBoost,charges,2766.012646484375,340.8886226915187,"{'model__learning_rate': 0.05, 'model__max_depth': 3, 'model__n_estimators': 100}"
 XGBoost,log(charges),2782.97783203125,420.4536701150915,"{'regressor__model__learning_rate': 0.05, 'regressor__model__max_depth': 3, 'regressor__model__n_estimators': 100}"
 Polynomial,charges,2792.018202136488,270.9966951812589,{'model__poly__degree': 2}
+SVR,charges,2801.5628349254184,478.3427460511703,"{'model__C': 100000, 'model__gamma': 0.01, 'model__kernel': 'rbf'}"
 Linear Regression,charges,2815.635713615923,398.2169220143906,{}
+SVR,log(charges),2855.326084139217,415.0698564966174,"{'regressor__model__C': 100, 'regressor__model__gamma': 0.01, 'regressor__model__kernel': 'rbf'}"
 Random Forest,charges,2878.853630071674,407.0621833274899,"{'model__max_depth': 5, 'model__min_samples_leaf': 1, 'model__n_estimators': 200}"
 Random Forest,log(charges),2899.7177165570483,431.2407581283299,"{'regressor__model__max_depth': 10, 'regressor__model__min_samples_leaf': 1, 'regressor__model__n_estimators': 100}"
 Polynomial,log(charges),2918.5848244434696,306.90420882054303,{'regressor__model__poly__degree': 2}
