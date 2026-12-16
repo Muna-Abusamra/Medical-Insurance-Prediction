@@ -1,0 +1,2 @@
+Model,CV Accuracy mean,CV Accuracy std,CV F1 (macro) mean,CV F1 (macro) std,Best params
+Naive Bayes,0.8397,0.0096,0.8101,0.0139,{'model__var_smoothing': 0.3}
